@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenuineTruth - Fake News Detector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="background-anim">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1>CheckIT</h1>
+            <p>Advanced NLP architecture to classify authentic vs fabricated news</p>
+        </header>
+
+        <main class="main-content">
+            <form method="POST" action="/" class="glass-form" id="newsForm">
+                <label for="news">Paste Investigatory Text Here:</label>
+                <textarea name="news" id="news" rows="8"
+                    placeholder="Paste article text (minimum 50 words recommended) to run through the neural network..."
+                    required>{{ text }}</textarea>
+
+                <button type="submit" id="analyzeBtn" class="primary-btn">
+                    <span class="btn-text">Analyze Authenticity</span>
+                    <div class="loader" id="loader" style="display: none;"></div>
+                </button>
+            </form>
+
+            {% if prediction %}
+            <div class="result-card {{ prediction.class }}">
+                <div class="icon-header">
+                    <span class="icon">{{ prediction.icon }}</span>
+                    <h2>{{ prediction.status }}</h2>
+                </div>
+
+                <div class="confidence-meter">
+                    <div class="meter-labels">
+                        <span>Confidence Score</span>
+                        <span class="score-text">{{ prediction.confidence }}</span>
+                    </div>
+                    <div class="meter-bar">
+                        <div class="meter-bar-fill" style="width: {{ prediction.confidence }}"></div>
+                    </div>
+                </div>
+                <!-- 
+                <p class="result-description">
+                    {% if prediction.class == 'real' %}
+                    {% elif prediction.class == 'fake' %}
+                    Our AI models have detected patterns commonly associated with fabricated or misleading information.
+                    {% else %}
+                    The AI confidence is too low (< 70%) to make a definitive judgment. The text may be ambiguous,
+                        contain mixed information, or lack strong linguistic patterns. {% endif %} </p> -->
+            </div>
+            {% endif %}
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('newsForm').addEventListener('submit', function () {
+            document.querySelector('.btn-text').style.display = 'none';
+            document.getElementById('loader').style.display = 'inline-block';
+            document.getElementById('analyzeBtn').classList.add('loading');
+        });
+    </script>
+</body>
+
+</html>
